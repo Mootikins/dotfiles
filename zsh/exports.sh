@@ -4,6 +4,7 @@ export PATH="${PATH}:${HOME}/dotfiles/scripts"
 export PATH="${PATH}:${HOME}/.cargo/bin/"
 export PATH="${PATH}:${HOME}/Raven/bitbake-docker"
 export PATH="${PATH}:${HOME}/.screenlayout"
+export PATH="${PATH}:${HOME}/.bun/bin/"
 
 export FZF_COMPLETION_TRIGGER=',,'
 

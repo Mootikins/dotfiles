@@ -159,3 +159,10 @@ bindkey -M viins '^n' history-substring-search-down
 # prompt_context() {}
 
 source ~/dotfiles/zsh/exports.sh
+
+dotfiles_host="${HOST%%.*}"
+dotfiles_host_config="$HOME/dotfiles/hosts/${(L)dotfiles_host}/zshrc"
+if [[ -r "$dotfiles_host_config" ]]; then
+  source "$dotfiles_host_config"
+fi
+unset dotfiles_host dotfiles_host_config

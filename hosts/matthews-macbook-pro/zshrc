@@ -1,0 +1,2 @@
+# cua-driver-rs and LM Studio CLI
+export PATH="$HOME/.local/bin:$PATH:$HOME/.lmstudio/bin"

@@ -1,10 +1,12 @@
 local wezterm = require("wezterm")
 
-return {
-	enable_wayland = false,
+local host = wezterm.hostname():match("^[^.]+"):lower()
+local is_macbook = host == "matthews-macbook-pro"
+
+local config = {
 	color_scheme = "tokyonight_night",
-	font = wezterm.font("Terminess Nerd Font Mono"),
-	font_size = 9,
+	font = wezterm.font(is_macbook and "SpaceMono Nerd Font Mono" or "Terminess Nerd Font Mono"),
+	font_size = is_macbook and 11 or 9,
 	harfbuzz_features = { "calt=0", "clig=0", "liga=0" },
 	warn_about_missing_glyphs = false,
 	adjust_window_size_when_changing_font_size = false,
@@ -62,3 +64,9 @@ return {
 		},
 	},
 }
+
+if host == "impulse" then
+	config.enable_wayland = false
+end
+
+return config
